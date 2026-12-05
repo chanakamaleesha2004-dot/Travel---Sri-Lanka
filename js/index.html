@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Sri Lanka — Curated Destinations, Seasons, Routes &amp; Safety Guide</title>
+  <meta name="description" content="Explore Sri Lanka's top travel destinations with photo galleries, seasonal monsoon timing, transport routes, verified local police station contacts, safety info, and live GPS Google Maps navigation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 24/7 Island Emergency Top Ribbon -->
+  <div class="emergency-ribbon" role="region" aria-label="Sri Lanka 24/7 Emergency Hotlines">
+    <div class="container emergency-ribbon__inner">
+      <div class="emergency-ribbon__hotlines">
+        <span data-i18n="emergencyBannerLabel">24/7 Island Emergency:</span>
+        <a class="hotline-pill" href="tel:119">Police <strong>119</strong></a>
+        <a class="hotline-pill" href="tel:1912">Tourist Hotline <strong>1912</strong></a>
+        <a class="hotline-pill" href="tel:1990">Suwa Seriya Ambulance <strong>1990</strong></a>
+        <a class="hotline-pill" href="tel:+94112421052">Tourist Police HQ <strong>+94 11 242 1052</strong></a>
+      </div>
+      <div class="emergency-ribbon__meta">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="is-active" data-lang="en">EN</button>
+          <button type="button" data-lang="si">සිංහල</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c2.5 3.2 4 6.1 4 8.5a4 4 0 1 1-8 0C8 8.1 9.5 5.2 12 2Z" />
+            <path d="M5 12c2.4.5 4.2 1.8 5.2 3.8C7.7 16.4 5.8 15.2 5 12Z" />
+            <path d="M19 12c-2.4.5-4.2 1.8-5.2 3.8 2.5.6 4.4-.6 5.2-3.8Z" />
+            <path d="M4 20h16" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Travel Sri Lanka</span>
+          <span class="brand__tagline">Ceylon Field &amp; Safety Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="#destinations" data-i18n="navDestinations">Destinations</a>
+        <a href="#seasons" data-i18n="navSeasons">Season Compass</a>
+        <a href="#route-hub" data-i18n="navMap">Route &amp; Maps</a>
+        <a href="#safety-hub" data-i18n="navSafety">Police &amp; Safety</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="gps-pill" id="headerGpsBtn" title="Detect your current location for live distances and Google Maps routes" aria-label="Locate Me via GPS">
+          <span class="gps-dot" aria-hidden="true"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span class="gps-label-text" id="headerGpsLabel" data-i18n="gpsButtonIdle">Locate Me</span>
+        </button>
+        <button type="button" class="btn btn--outline btn--sm shortlist-btn" id="openDrawerBtn" aria-label="Open Saved Trip Shortlist">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="shortlist-text">Saved</span>
+          <span class="shortlist-badge" id="shortlistCount">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Immersive Editorial Hero -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="assets/images/hero.jpg" alt="Scenic highland train crossing lush Sri Lankan tea mountains near Ella" />
+        <div class="hero__scrim"></div>
+      </div>
+      <div class="container hero__content">
+        <span class="hero__eyebrow" data-i18n="heroEyebrow">Island Curated Travel Dossier · Dual-Monsoon Ready</span>
+        <h1 class="hero__title" data-i18n-html="heroTitle">Discover the Timeless Soul of <em>Sri Lanka</em></h1>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">
+          Verified seasons, scenic rail &amp; expressway routes, nearby police station contacts, essential safety intelligence, and one-tap Google Maps navigation from wherever you stand.
+        </p>
+        <div class="hero__stats">
+          <div>
+            <div class="hero-stat__num">12</div>
+            <div class="hero-stat__label">Curated Island Regions</div>
+          </div>
+          <div>
+            <div class="hero-stat__num">36+</div>
+            <div class="hero-stat__label">Authentic Location Photos</div>
+          </div>
+          <div>
+            <div class="hero-stat__num">100%</div>
+            <div class="hero-stat__label">Police &amp; Hospital Verified</div>
+          </div>
+          <div>
+            <div class="hero-stat__num">GPS</div>
+            <div class="hero-stat__label">Live Google Maps Routing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Search & Filter Dock -->
+    <div class="container explorer-dock-wrap">
+      <div class="explorer-dock" role="search" aria-label="Destination Explorer Filters">
+        <div class="dock-field">
+          <label for="searchInput">Search Sri Lanka</label>
+          <div class="dock-input-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="searchInput" class="dock-control" placeholder="Search places, surfing, leopards, trains, temples..." />
+          </div>
+        </div>
+
+        <div class="dock-field">
+          <label for="categorySelect">Experience / Vibe</label>
+          <select id="categorySelect" class="dock-control"></select>
+        </div>
+
+        <div class="dock-field">
+          <label for="monthSelect">Travel Month (Season)</label>
+          <select id="monthSelect" class="dock-control"></select>
+        </div>
+
+        <button type="button" class="btn btn--accent" id="resetFiltersBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Dual-Monsoon Season Compass & Destinations Explorer -->
+    <section class="section" id="destinations" style="padding-top: 8px;">
+      <div class="container">
+        <!-- Season Compass -->
+        <div class="season-compass" id="seasons">
+          <div class="season-compass__top">
+            <div>
+              <span class="section-eyebrow">Dual-Monsoon Weather Intelligence</span>
+              <h2 class="season-compass__title">Sri Lanka Season Compass — When Are You Traveling?</h2>
+              <p class="season-compass__hint">
+                Sri Lanka stays sunny year-round across opposite coasts: <strong>South &amp; Hills</strong> shine Dec–Apr while the <strong>East &amp; North</strong> peak May–Oct. Click a month to grade every destination.
+              </p>
+            </div>
+            <div class="season-legend">
+              <span class="legend-dot"><i style="background: #149654;"></i> Peak Season</span>
+              <span class="legend-dot"><i style="background: #D98B1C;"></i> Shoulder</span>
+              <span class="legend-dot"><i style="background: #C43E2B;"></i> Monsoon / Caution</span>
+            </div>
+          </div>
+          <div class="month-pills" id="monthPills"></div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Destination Categories"></div>
+
+        <!-- Results Header -->
+        <div class="results-meta">
+          <span id="resultsCountText">Showing 12 destinations</span>
+          <span id="gpsDistanceStatus">Tip: Enable "Locate Me" in the header to sort &amp; preview live distances from your GPS position.</span>
+        </div>
+
+        <!-- Destinations Cards Grid -->
+        <div class="destinations-grid" id="destinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Island Route & Google Maps Connector -->
+    <section class="section section--tint" id="route-hub">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Interactive Spatial Planner</span>
+            <h2 class="section-title">Island Route &amp; Live Google Maps Connector</h2>
+            <p class="section-desc">
+              Select any pin on the island map, detect your current GPS position (or choose a starting city), and launch turn-by-turn Google Maps directions instantly.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary" id="hubGpsTrigger">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+            Use My Current GPS Location
+          </button>
+        </div>
+
+        <div class="island-hub">
+          <!-- Vector Sri Lanka Map with Pin Coordinates -->
+          <div class="island-map-card">
+            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 12px;">
+              Click any pin across Sri Lanka
+            </div>
+            <div class="srilanka-map-wrap" id="sriLankaMapWrap">
+              <svg class="srilanka-svg" viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg" aria-label="Map of Sri Lanka">
+                <defs>
+                  <linearGradient id="slLand" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#144F40" />
+                    <stop offset="100%" stop-color="#0C362C" />
+                  </linearGradient>
+                </defs>
+                <!-- Stylized Geographic Silhouette of Sri Lanka -->
+                <path
+                  d="M78,34 C90,26 108,28 118,40 C123,46 116,56 125,65 C140,80 164,92 184,112 C202,130 218,154 226,184 C236,218 258,256 266,294 C272,324 260,350 238,368 C214,387 180,404 148,415 C122,424 102,422 86,406 C74,394 64,370 58,342 C52,312 46,276 46,242 C46,210 52,182 54,154 C56,126 48,100 58,76 C64,61 68,41 78,34 Z"
+                  fill="url(#slLand)"
+                  stroke="#D9B675"
+                  stroke-width="2.5"
+                />
+                <!-- Subtle topographic elevation ring -->
+                <ellipse cx="148" cy="298" rx="46" ry="56" fill="rgba(250,247,242,0.08)" stroke="rgba(242,203,130,0.28)" stroke-dasharray="4 4" />
+                <text x="148" y="344" text-anchor="middle" fill="rgba(250,247,242,0.42)" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">CENTRAL HILLS</text>
+              </svg>
+              <div id="sriLankaMapPins"></div>
+            </div>
+          </div>
+
+          <!-- Selected Destination Route Inspector -->
+          <div class="map-inspector" id="mapInspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Police Stations & Island Emergency Safety Hub -->
+    <section class="section section--dark" id="safety-hub">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Verified Field Contacts &amp; Local Protection</span>
+            <h2 class="section-title">Sri Lanka Tourist Safety &amp; Police Station Directory</h2>
+            <p class="section-desc">
+              Every listed destination includes its nearest Sri Lanka Police station, direct emergency telephone lines, Tourist Police units, and major district hospitals.
+            </p>
+          </div>
+          <button type="button" class="btn btn--outline" style="color: #07221B;" onclick="window.print()">
+            Print Emergency Sheet
+          </button>
+        </div>
+
+        <div class="emergency-cards-grid" id="emergencyCardsGrid"></div>
+
+        <div class="police-table-wrap">
+          <div class="police-table-scroll">
+            <table class="police-table">
+              <thead>
+                <tr>
+                  <th>Destination</th>
+                  <th>Nearest Police Station</th>
+                  <th>Direct Phone / OIC</th>
+                  <th>Tourist Police / Backup</th>
+                  <th>Nearest Major Hospital</th>
+                  <th>Station Map</th>
+                </tr>
+              </thead>
+              <tbody id="policeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand__name" style="color: #FAF7F2; margin-bottom: 10px;">Travel Sri Lanka</div>
+          <p style="font-size: 0.88rem; color: var(--ink-inverse-muted); max-width: 340px; margin: 0;">
+            A modern Sri Lankan destination atlas combining seasonal monsoon planning, rail &amp; road guides, verified police &amp; medical contacts, and live GPS Google Maps navigation.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore Regions</h3>
+          <ul class="footer-links">
+            <li><a href="#destinations" data-filter-cat="Cultural Heritage">Cultural Triangle &amp; Forts</a></li>
+            <li><a href="#destinations" data-filter-cat="Hill Country">Misty Hill Country</a></li>
+            <li><a href="#destinations" data-filter-cat="Beaches & Coast">South &amp; East Coast Beaches</a></li>
+            <li><a href="#destinations" data-filter-cat="Wildlife & Safari">Yala Wildlife Safaris</a></li>
+            <li><a href="#destinations" data-filter-cat="Sacred Peaks">Sri Pada Pilgrimage</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Emergency Dial</h3>
+          <ul class="footer-links">
+            <li><a href="tel:119">119 — Police Emergency</a></li>
+            <li><a href="tel:1912">1912 — Tourism Hotline (SLTDA)</a></li>
+            <li><a href="tel:1990">1990 — Suwa Seriya Ambulance</a></li>
+            <li><a href="tel:117">117 — Disaster Management</a></li>
+            <li><a href="tel:110">110 — Fire &amp; Rescue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Travel Intelligence</h3>
+          <ul class="footer-links">
+            <li><a href="#seasons">Dual-Monsoon Season Guide</a></li>
+            <li><a href="#route-hub">GPS Google Maps Connector</a></li>
+            <li><a href="#safety-hub">Police Station Directory</a></li>
+            <li><span>Photos: Wikimedia Commons CC / Public Domain</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Travel Sri Lanka · Built for effortless &amp; safe island exploration.</span>
+        <span>Verify live railway times &amp; seasonal weather alerts before mountain or ocean travel.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Destination Dossier Modal -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+    <div class="dossier-modal">
+      <div class="dossier-topbar">
+        <div class="dossier-topbar__title">
+          <h2 id="dossierTitle">Destination</h2>
+          <span id="dossierSubtitlePill" class="badge badge--peak">Peak Season</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="btn btn--outline btn--sm" id="dossierSaveBtn">Save to Trip</button>
+          <button type="button" class="close-modal-btn" id="closeDossierBtn" aria-label="Close Destination Guide">&times;</button>
+        </div>
+      </div>
+      <div class="dossier-scroll" id="dossierBody"></div>
+    </div>
+  </div>
+
+  <!-- Saved Trip Shortlist Drawer -->
+  <div class="drawer-backdrop" id="shortlistDrawer" role="dialog" aria-modal="true" aria-label="Saved Sri Lanka Trip Shortlist">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin: 0;">My Sri Lanka Trip</h3>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);">Saved places, seasons &amp; police contacts</span>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeDrawerBtn" aria-label="Close Saved Trip">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div style="padding: 16px 24px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); display: flex; gap: 10px;">
+        <button type="button" class="btn btn--primary" style="flex: 1;" onclick="window.print()">Print Safety Sheet</button>
+        <button type="button" class="btn btn--outline" id="clearShortlistBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
