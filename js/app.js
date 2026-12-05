@@ -64,6 +64,7 @@
   }
 
   function haversineKm(a, b) {
+    if (!a || !b) return Infinity;
     const R = 6371;
     const toRad = (deg) => (deg * Math.PI) / 180;
     const dLat = toRad(b.lat - a.lat);
@@ -108,7 +109,7 @@
 
   function buildGoogleMapsDirectionsUrl(destCoords, mode = state.travelMode, preferGps = false) {
     const base = "https://www.google.com/maps/dir/?api=1";
-    const destStr = `${destCoords.lat},${destCoords.lng}`;
+    const destStr = typeof destCoords === "string" ? destCoords : `${destCoords.lat},${destCoords.lng}`;
     let originParam = "";
 
     if (preferGps && state.userCoords) {
@@ -136,6 +137,7 @@
   }
 
   function getSeasonStatus(dest, monthNum) {
+    if (dest.databaseOnly) return {tier:"unknown", badgeClass:"", text:"Season not available"};
     const targetMonth = monthNum || CURRENT_MONTH;
     const mName = DATA.months[targetMonth - 1].short;
     if (dest.season.peakMonths.includes(targetMonth)) {
@@ -181,7 +183,7 @@
     });
 
     if (state.selectedMonth > 0) {
-      const rank = { peak: 0, shoulder: 1, monsoon: 2 };
+      const rank = { peak: 0, shoulder: 1, monsoon: 2, unknown: 3 };
       list = [...list].sort((a, b) => {
         const sa = getSeasonStatus(a, state.selectedMonth).tier;
         const sb = getSeasonStatus(b, state.selectedMonth).tier;
@@ -373,7 +375,7 @@
       .map((d) => {
         const season = getSeasonStatus(d, state.selectedMonth);
         const isSaved = state.savedIds.includes(d.id);
-        const distanceBadge = state.userCoords
+        const distanceBadge = state.userCoords && d.coords
           ? `${Math.round(haversineKm(state.userCoords, d.coords))} km from you`
           : `${d.transport.distanceFromColombo} from Colombo`;
 
@@ -441,7 +443,7 @@
                   ${escapeHtml(dict.exploreGuide)}
                 </button>
                 <a
-                  href="${buildGoogleMapsDirectionsUrl(d.coords, "driving", true)}"
+                  href="${buildGoogleMapsDirectionsUrl(d.coords || d.name + ", " + d.region + ", Sri Lanka", "driving", true)}"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--outline"
@@ -468,6 +470,7 @@
     if (!container) return;
 
     container.innerHTML = DATA.destinations
+      .filter(d => d.mapPin && d.coords)
       .map((d) => {
         const shortName = d.mapPin.label || d.name.split(" ")[0].replace("&", "");
         const selected = d.id === state.activeMapId;
@@ -599,6 +602,7 @@
 
     if (tbody) {
       tbody.innerHTML = DATA.destinations
+        .filter(d => !d.databaseOnly)
         .map((d) => {
           const primaryPhone = d.police.phone.split("/")[0].trim();
           const telHref = `tel:${primaryPhone.replace(/[^+\d]/g, "")}`;
@@ -664,6 +668,11 @@
       };
     }
 
+    if (dest.databaseOnly) {
+      bodyEl.innerHTML = `<div class="dossier-card"><img style="width:100%;max-height:360px;object-fit:cover" src="${escapeHtml(dest.photos[0].src)}" alt="${escapeHtml(dest.name)}"><h3>${escapeHtml(dest.name)}</h3><p>${escapeHtml(dest.summary)}</p><p>District: ${escapeHtml(dest.region)}</p><p>Difficulty: ${escapeHtml(dest.difficulty)}</p><p>Tickets: ${escapeHtml(dest.essentialInfo.entryFee)}</p><p>Opening hours: ${escapeHtml(dest.essentialInfo.openingHours)}</p><p>Emergency contact (as entered): ${escapeHtml(dest.emergency)}</p><p>Verified GPS, season, police and hospital details are not available.</p><a class="btn btn--primary" target="_blank" rel="noopener noreferrer" href="${escapeHtml(dest.mapUrl || buildGoogleMapsDirectionsUrl(dest.name + ", " + dest.region + ", Sri Lanka", "driving", true))}">Open Google Maps</a></div>`;
+      modal.classList.add("is-open"); document.body.style.overflow = "hidden";
+      history.replaceState(null, "", `#place/${dest.id}`); return;
+    }
     const monthCellsHtml = DATA.months
       .map((m) => {
         let cls = "season-cell--monsoon";
@@ -875,7 +884,7 @@
 
   function renderDossierRouteBox(dest) {
     const box = document.getElementById("dossierRouteBox");
-    if (!box || !dest) return;
+    if (!box || !dest || dest.databaseOnly) return;
 
     const originInfo = getActiveOriginLabelAndCoords();
     const km = originInfo.coords ? Math.round(haversineKm(originInfo.coords, dest.coords)) : null;
@@ -1229,5 +1238,27 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  async function loadDatabaseDestinations() {
+    try {
+      const db = window.supabase.createClient("https://eyrrzxjkujtemhexbxyc.supabase.co", "sb_publishable_rLudVBrWfDOrUKWgsEgCFA_wZs7mFZG", {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+      const rows = [];
+      for (let offset=0;;offset+=500) {
+        const {data,error}=await db.from("destinations").select("*").order("id").range(offset,offset+499);
+        if(error) throw error; rows.push(...data); if(data.length<500) break;
+      }
+      const unknown="Not available";
+      const safeUrl = value => {if (!value) return ""; try {const u=new URL(value,location.href); return u.protocol==="https:" ? u.href : "";} catch {return "";}};
+      const placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23e5e7eb'/%3E%3C/svg%3E";
+      for(const row of rows) {
+        if(!row.name || DATA.destinations.some(d=>d.name.trim().toLowerCase()===row.name.trim().toLowerCase())) continue;
+        const category=String(row.category||"Other");
+        if(!DATA.categories.includes(category)) DATA.categories.push(category);
+        DATA.destinations.push({id:String(row.id),databaseOnly:true,name:row.name,sinhalaName:"",region:row.district||unknown,category,summary:row.description||unknown,tagline:"",climate:unknown,coords:null,mapPin:null,photos:[{src:safeUrl(row.image_url)||placeholder,caption:row.name}],season:{bestPeriodLabel:unknown},transport:{distanceFromColombo:unknown,driveTimeColombo:unknown},police:{stationName:"Police details unavailable",phone:unknown},difficulty:row.difficulty_level||unknown,emergency:row.emergency_contact||unknown,mapUrl:safeUrl(row.map_url),essentialInfo:{entryFee:`Local: ${row.local_price ?? unknown} | Foreign: ${row.foreign_price ?? unknown}`,openingHours:row.opening_hours||unknown}});
+      }
+      renderFilters(); renderDestinations(); updateShortlistUI();
+      if(window.location.hash.startsWith("#place/") && !state.openDossierId) openDossier(window.location.hash.slice(7));
+      console.log("Database destinations integrated:",rows.length);
+    } catch(error) {console.error("Database destinations unavailable",error);}
+  }
+  document.addEventListener("DOMContentLoaded", () => {init(); loadDatabaseDestinations();});
 })();
